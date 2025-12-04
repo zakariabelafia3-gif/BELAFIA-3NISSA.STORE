@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>محمد بالعافية للمواد الغذائية</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #2c7a7b;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .container {
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+        .product {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .product-name {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        button {
+            background: #2c7a7b;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #225e5f;
+        }
+    </style>
+</head>
+<body>
+    <header>محمد بالعافية للمواد الغذائية</header>
+
+    <div class="container">
+        <div class="product">
+            <span class="product-name">سكر 1kg</span>
+            <button onclick="addToCart('سكر 1kg')">إضافة للسلة</button>
+        </div>
+
+        <div class="product">
+            <span class="product-name">دقيق فورص</span>
+            <button onclick="addToCart('دقيق فورص')">إضافة للسلة</button>
+        </div>
+
+        <div class="product">
+            <span class="product-name">زيت نباتية 1L</span>
+            <button onclick="addToCart('زيت نباتية 1L')">إضافة للسلة</button>
+        </div>
+
+        <div class="product">
+            <span class="product-name">شاي أخضر</span>
+            <button onclick="addToCart('شاي أخضر')">إضافة للسلة</button>
+        </div>
+
+        <h2>السلة:</h2>
+        <ul id="cart"></ul>
+    </div>
+
+    <script>
+        const cart = [];
+
+        function addToCart(item) {
+            cart.push(item);
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartList = document.getElementById("cart");
+            cartList.innerHTML = '';
+            cart.forEach(i => {
+                const li = document.createElement('li');
+                li.textContent = i;
+                cartList.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
